@@ -1,42 +1,38 @@
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
+
 
 public class TrainConsistManagementApp {
 
     // Main method - Entry point of Java program
     public static void main(String[] args) {
+// UC3 - Track Unique Bogie IDs
+        System.out.println("\n====================================");
+        System.out.println("UC3 - Track Unique Bogie IDs");
+        System.out.println("====================================\n");
 
-        System.out.println("===========================================");
-        System.out.println("=== UC2 - Add Passenger Bogies to Train ===");
-        System.out.println("===========================================");
+// Create Set to store unique bogie IDs
+        Set<String> bogies = new HashSet<>();
 
-        // Create ArrayList for passenger bogies
-        ArrayList<String> passengerBogies = new ArrayList<>();
+// Adding bogie IDs (including duplicates)
+        bogies.add("BG101");
+        bogies.add("BG102");
+        bogies.add("BG103");
+        bogies.add("BG104");
 
-        // Adding bogies
-        passengerBogies.add("Sleeper");
-        passengerBogies.add("AC Chair");
-        passengerBogies.add("First Class");
+// Duplicate entries (will be ignored)
+        bogies.add("BG102");
+        bogies.add("BG101");
 
-        // Display after adding
-        System.out.println("\nAfter Adding Bogies:");
-        System.out.println("Passenger Bogies : " + passengerBogies);
+// Display final set
+        System.out.println("Bogie IDs After Insertion:");
+        System.out.println(bogies);
 
-        // Removing a bogie
-        passengerBogies.remove("AC Chair");
+// Note about duplicates
+        System.out.println("\nNote:");
+        System.out.println("Duplicates are automatically ignored by HashSet.");
 
-        // Display after removing
-        System.out.println("\nAfter Removing 'AC Chair':");
-        System.out.println("Passenger Bogies : " + passengerBogies);
-
-        // Checking existence
-        System.out.println("\nChecking if 'Sleeper' exists:");
-        boolean exists = passengerBogies.contains("Sleeper");
-        System.out.println("Contains Sleeper? : " + exists);
-
-        // Final list
-        System.out.println("\nFinal Train Passenger Consist:");
-        System.out.println(passengerBogies);
-
-        System.out.println("\nUC2 operations completed successfully...");
+        System.out.println("\nUC3 uniqueness validation completed...");
     }
 }
