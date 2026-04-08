@@ -22,7 +22,7 @@ public class TrainConsistManagementApp {
         formation.add("Cargo");
         formation.add("Guard");
 
-// محاولة duplicate (will be ignored)
+// duplicate (will be ignored)
         formation.add("Sleeper");
 
 // Display final formation
